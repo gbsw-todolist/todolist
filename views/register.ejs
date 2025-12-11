@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>회원가입</title>
+        <link rel="stylesheet" href="/css/register.css" />
+    </head>
+    <body>
+        <div class="container">
+            <div class="logo-area">
+                <img src="/img/logo.png" alt="로고 이미지" id="logo-img" />
+            </div>
+
+            <div class="register-wrapper">
+                <form method="post" action="/users/register" id="register-form">
+                    <h1 id="rgstTitle">회원가입</h1>
+
+                    <input
+                        type="text"
+                        name="username"
+                        class = "form-input"
+                        placeholder="이메일 ID를 입력해주세요."
+                    />
+                    <input
+                        type="password"
+                        name="password"
+                        class = "form-input"
+                        placeholder="비밀번호를 입력해주세요."
+                    />
+                    <input
+                        type="password"
+                        name="passwordCheck"
+                        class = "form-input"
+                        placeholder="위 비밀번호와 동일하게 입력하여 주세요."
+                    />
+
+                    <input type="submit" value="회원가입" />
+                    <hr />
+
+                    <p id="move-login">
+                        이미 가입했습니까?
+                        <a href="/users/login" id="move-login-text">로그인</a
+                        >하세요
+                    </p>
+                </form>
+            </div>
+        </div>
+    </body>
+</html>
+
+

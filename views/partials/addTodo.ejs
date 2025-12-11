@@ -1,0 +1,82 @@
+<main id = 'main-box'>
+  <h2 id = "addToDo-title">작업 추가</h2>
+  <div id="addToDo-box">
+    <form id="todo-form" action="/todo/tasks" method="POST">
+      <input type="text" name="title" placeholder="할 일을 적어주세요" id="todo-title" required>
+      <textarea name="description" id="todo-description" placeholder="설명"></textarea>
+
+      <select name="priority" id="ㅊ" required>
+        <option hidden="" disabled="disabled" selected="selected" value="">⬜ 우선 순위</option>
+        <option value="4">⬜ 우선 순위4</option>
+        <option value="3">🟨 우선 순위3</option>
+        <option value="2">🟦 우선 순위2</option>
+        <option value="1">🟥 우선 순위1</option>  
+      </select>
+
+      <input type="date" name="dueDate" id="datePicker" value="">
+
+      <hr>
+      <input type="submit" id="submitToDo" value="작업 추가">
+    </form>
+  </div>
+
+  <div id="todo-list">
+    <% if(tasks && tasks.length) { %>
+      <% tasks.forEach(task => { 
+          const dueDateFormattedxa = task.due_date 
+              ? new Date(task.due_date).toISOString().slice(0,10).replace(/-/g,'.') 
+              : '없음';
+      %>
+        <div class="todo-item">
+          <hr style="background: rgb(223, 223, 223); height: 1px; border: none;">
+          <label class="custom-checkbox">
+            <input type="checkbox" name = "is_completed" class = "cmp-box" <%= task.is_completed ? "checked" : "" %>>
+
+            <% if(task.priority == 1) { %>
+              <span class="checkmark" style="border: 2px solid #d60000; background-color: #ffe8e8;"></span>
+            <% } else if(task.priority == 2) {%>
+              <span class="checkmark" style="border: 2px solid #ff9500; background-color: #fff3e2;"></span>
+            <% } else if(task.priority == 3) {%>
+              <span class="checkmark" style="border: 2px solid #0016db; background-color: #dddcff;"></span>
+            <% } else {%>
+              <span class="checkmark" style="border: 2px solid #787878; background-color: #eeeeee;"></span>
+            <% } %>
+            <h4 class = 'todo-title'><%= task.title %></h4>
+            <form action="/todo/tasks" method = "patch" type = "" class = "delete-btn-box"><button class = "delete-btn">삭제</button></form>
+            <form action="/todo/tasks" method = "delete" class = "update-btn-box"><button class = "update-btn">수정</button></form>
+          </label>
+          
+          <p class = 'description'><%= task.description || '' %></p>
+          <div style="display: flex; gap: 10px;">
+            <p class = 'due-day'><%= dueDateFormattedxa %></p>
+          </div>
+          <hr style="background: rgb(223, 223, 223); height: 1px; border: none;">
+        </div>
+      <% }) %>
+    <% } %>
+
+  </div>
+  
+
+  
+</main>
+
+<script>
+  const dateInput = document.getElementById("datePicker");
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+
+  dateInput.min = `${year}-${month}-${day}`;
+  dateInput.max = "2100-12-31";
+
+  const deleteBtn = document.getElementsByClassName("delete-btn");
+  const updateBtn = document.getElementsByClassName("update-btn");
+
+
+
+
+
+</script>
+

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/profile.css">
+</head>
+<body>
+    <div id = "profile-outBox">
+        <div id = "profile-box">
+            <h3><%= users.username %> </h3>
+            <p><%= "*".repeat(users.password.length) %></p>
+            <p>가입일 : <%= new Date(users.create_at).toLocaleDateString("ko-KR"); %></p>
+
+            <form action = "users/profile" method = "get" id = "logout-box">
+                <button id = "logout-btn">로그아웃</button>
+            </form>
+        </div>
+        
+    </div>
+</body>
+
+
+</html>
+

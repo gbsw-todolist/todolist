@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>로그인</title>
+        <link rel="stylesheet" href="/css/login.css" />
+    </head>
+    <body>
+        <div class="container">
+            <div class="logo-area">
+                <img src="/img/logo.png" alt="로고 이미지" id="logo-img" />
+            </div>
+
+            <div class="login-wrapper">
+                <form method="post" action="/users/login" id="login-form">
+                    <h1 id="loginTitle">로그인</h1>
+
+                    <input
+                        type="text"
+                        name="username"
+                        class = "form-input"
+                        placeholder="이메일 ID를 입력해주세요."
+                    />
+                    <input
+                        type="password"
+                        name="password"
+                        class = "form-input"
+                        placeholder="비밀번호를 입력해주세요."
+                    />
+
+                    <input type="submit" value="로그인" />
+                    <hr />
+
+                    <p id="move-register">
+                        계정이 없습니까?
+                        <a href="/users/register" id="move-register-text"
+                            >가입</a
+                        >하세요
+                    </p>
+                </form>
+            </div>
+        </div>
+    </body>
+</html>
