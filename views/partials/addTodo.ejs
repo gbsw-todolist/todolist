@@ -5,7 +5,7 @@
       <input type="text" name="title" placeholder="할 일을 적어주세요" id="todo-title" required>
       <textarea name="description" id="todo-description" placeholder="설명"></textarea>
 
-      <select name="priority" id="ㅊ" required>
+      <select name="priority" id="" required>
         <option hidden="" disabled="disabled" selected="selected" value="">⬜ 우선 순위</option>
         <option value="4">⬜ 우선 순위4</option>
         <option value="3">🟨 우선 순위3</option>
@@ -42,10 +42,11 @@
               <span class="checkmark" style="border: 2px solid #787878; background-color: #eeeeee;"></span>
             <% } %>
             <h4 class = 'todo-title'><%= task.title %></h4>
-            <form action="/todo/tasks" method = "patch" type = "" class = "delete-btn-box"><button class = "delete-btn">삭제</button></form>
-            <form action="/todo/tasks" method = "delete" class = "update-btn-box"><button class = "update-btn">수정</button></form>
+            <form action="/todo/tasks" method = "patch" class = "update-btn-box"><button class = "update-btn">수정</button></form>
+            <form action="/todo/tasks/<%= task.task_id %>?_method=DELETE" method = "post"  class = "delete-btn-box"><button type = "submit" class = "delete-btn">삭제</button></form>
+                          <!-- 메소드 포스트로 하고 액션 바꿈 -->
           </label>
-          
+        
           <p class = 'description'><%= task.description || '' %></p>
           <div style="display: flex; gap: 10px;">
             <p class = 'due-day'><%= dueDateFormattedxa %></p>
@@ -71,7 +72,6 @@
   dateInput.min = `${year}-${month}-${day}`;
   dateInput.max = "2100-12-31";
 
-  const deleteBtn = document.getElementsByClassName("delete-btn");
   const updateBtn = document.getElementsByClassName("update-btn");
 
 
@@ -80,3 +80,24 @@
 
 </script>
 
+
+<!--  이걸로 모달창 만들거임 수정
+<div id="addToDo-box">
+  <form id="todo-form" action="/todo/tasks" method="POST">
+    <input type="text" name="title" placeholder="할 일을 적어주세요" id="todo-title" required>
+    <textarea name="description" id="todo-description" placeholder="설명"></textarea>
+
+    <select name="priority" id="" required>
+      <option hidden="" disabled="disabled" selected="selected" value="">⬜ 우선 순위</option>
+      <option value="4">⬜ 우선 순위4</option>
+      <option value="3">🟨 우선 순위3</option>
+      <option value="2">🟦 우선 순위2</option>
+      <option value="1">🟥 우선 순위1</option>  
+    </select>
+
+    <input type="date" name="dueDate" id="datePicker" value="">
+
+    <hr>
+    <input type="submit" id="submitToDo" value="작업 추가">
+  </form>
+</div> -->

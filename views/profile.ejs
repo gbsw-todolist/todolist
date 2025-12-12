@@ -13,7 +13,7 @@
             <p><%= "*".repeat(users.password.length) %></p>
             <p>가입일 : <%= new Date(users.create_at).toLocaleDateString("ko-KR"); %></p>
 
-            <form action = "users/profile" method = "get" id = "logout-box">
+            <form action = "/profile" method = "get" id = "logout-box">
                 <button id = "logout-btn">로그아웃</button>
             </form>
         </div>

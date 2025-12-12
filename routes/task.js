@@ -15,6 +15,6 @@ router.patch('/tasks/:taskId', isAuthenticated, taskController.updateTask);
 router.patch('/tasks/:taskId/completed', isAuthenticated, taskController.completedTask);
 
 
-router.delete('/tasks/:taskId', isAuthenticated, taskController.deleteTask);
+router.post('/tasks/:taskId', isAuthenticated, taskController.deleteTask);
 
 module.exports = router;

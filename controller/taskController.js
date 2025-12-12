@@ -12,7 +12,7 @@ exports.createTask = async (req, res, next) => {
 
         const taskId = await taskModel.createTask(title, description, priority, dueDate, userId, 1);
 
-
+        
         return res.redirect('/todo/tasks');
     } catch(err) {
         next(err);
@@ -80,18 +80,13 @@ exports.updateTask = async (req, res, next) => {
 exports.deleteTask = async (req, res, next) => {
     try {
         const { taskId } = req.params;
-        const currentUserId = req.session.userId;
-
-        const check = await checkAuthorization(taskId, currentUserId, res);
-        if (check !== true) return;
 
         const result = await taskModel.deleteTask(taskId);
+        console.log("리스트 삭제 완료")
 
-        res.json({
-            success: true,
-            message: "작업이 성공적으로 삭제되었습니다.",
-            affectedRows: result
-        });
+        res.redirect("/todo/tasks");
+        //삭제 했을 때 json -> 그냥 원래 페이지
+
     } catch (err) {
         next(err);
     }
